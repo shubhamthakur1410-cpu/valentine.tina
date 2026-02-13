@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tina ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    max-width: 350px;
+}
+
+h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: white;
+    font-size: 18px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes {
+    background-color: #ff4b7d;
+    color: white;
+}
+
+.no {
+    background-color: white;
+    color: #ff4b7d;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.final-message {
+    font-size: 22px;
+    animation: fadeIn 2s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.hearts {
+    position: fixed;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+    color: white;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <h1>Tina ❤️</h1>
+    <p>From the moment I met you... something felt different.</p>
+    <p>Like maybe… it happened for a reason.</p>
+
+    <h2 style="color:white;">Will you be my Valentine?</h2>
+
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn">No</button>
+</div>
+
+<div id="final" class="hidden">
+    <h1 class="final-message">You just made my world brighter, Tina ✨</h1>
+    <p class="final-message">I can't wait to make beautiful memories with you ❤️</p>
+</div>
+
+<!-- Background Music -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/-YlmnPh-6rE&list=RD-YlmnPh-6rE&start_radio=1?autoplay=1&loop=1&playlist= -YlmnPh-6rE&list=RD-YlmnPh-6rE&start_radio=1"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function sayYes() {
+    document.getElementById("mainBox").style.display = "none";
+    document.getElementById("final").classList.remove("hidden");
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("hearts");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
